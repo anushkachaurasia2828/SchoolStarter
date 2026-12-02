@@ -86,5 +86,5 @@ The customers are state education departments and schools (licence, subscription
 
 | File | Description |
 |---|---|
-| `school-admission-platform.html` | Working prototype |
-| `SchoolStarter-Pitch-Deck.pptx` | 8-slide pitch deck |
+| `SchoolStarter.html` | Working prototype |
+| `SchoolStarter.pptx` | 8-slide pitch deck |
