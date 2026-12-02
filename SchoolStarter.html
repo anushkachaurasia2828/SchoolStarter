@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <meta name="color-scheme" content="light">
+        <title>SchoolStater – One application for every school</title>
+        <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+        <style>
+            :root {
+                --bg: #f5f7fb;
+                --card: #fff;
+                --ink: #14213d;
+                --mut: #5b6478;
+                --line: #dfe4ee;
+                --acc: #f2a900;
+                --accink: #14213d;
+                --gov: #0f766e;
+                --pvt: #7c3aed;
+                --ok: #15803d;
+                --warn: #b45309;
+                --bad: #b91c1c;
+                box-sizing: border-box;
+                padding-top: env(safe-area-inset-top,0px);
+                padding-bottom: env(safe-area-inset-bottom,0px)
+            }
+
+            @media (prefers-color-scheme: dark) {
+                :root:not([data-theme="light"]) {
+                    --bg:#0e1424;
+                    --card: #171f35;
+                    --ink: #eef1f8;
+                    --mut: #9aa5bd;
+                    --line: #2a3452;
+                    --gov: #2dd4bf;
+                    --pvt: #c4b5fd;
+                    --ok: #4ade80;
+                    --warn: #fbbf24;
+                    --bad: #f87171;
+                    color-scheme: dark
+                }
+            }
+
+            :root[data-theme="dark"] {
+                --bg: #0e1424;
+                --card: #171f35;
+                --ink: #eef1f8;
+                --mut: #9aa5bd;
+                --line: #2a3452;
+                --gov: #2dd4bf;
+                --pvt: #c4b5fd;
+                --ok: #4ade80;
+                --warn: #fbbf24;
+                --bad: #f87171;
+                color-scheme: dark
+            }
+
+            * {
+                box-sizing: border-box
+            }
+
+            html {
+                scroll-padding-top: env(safe-area-inset-top,0px)
+            }
+
+            body {
+                margin: 0;
+                background: var(--bg);
+                color: var(--ink);
+                font: 400 16px/1.5 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+                padding-bottom: 84px
+            }
+
+            h1,h2,h3 {
+                font-family: "Bricolage Grotesque","Public Sans",system-ui,sans-serif;
+                line-height: 1.15;
+                margin: 0
+            }
+
+            button,input,select {
+                font: inherit;
+                color: inherit
+            }
+
+            :focus-visible {
+                outline: 3px solid var(--acc);
+                outline-offset: 2px
+            }
+
+            header {
+                padding: 20px 16px 8px;
+                max-width: 960px;
+                margin: auto
+            }
+
+            .brand {
+                font-family: "Bricolage Grotesque",sans-serif;
+                font-weight: 800;
+                font-size: 20px
+            }
+
+            .brand i {
+                font-style: normal;
+                background: var(--acc);
+                color: var(--accink);
+                padding: 0 7px;
+                border-radius: 6px;
+                margin-right: 6px
+            }
+
+            .hero {
+                max-width: 960px;
+                margin: auto;
+                padding: 8px 16px 4px
+            }
+
+            .hero h1 {
+                font-size: clamp(28px,6vw,46px);
+                font-weight: 800;
+                max-width: 18ch
+            }
+
+            .hero p {
+                color: var(--mut);
+                max-width: 56ch;
+                margin: 10px 0 0
+            }
+
+            main {
+                max-width: 960px;
+                margin: auto;
+                padding: 12px 16px
+            }
+
+            nav {
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: var(--card);
+                border-top: 1px solid var(--line);
+                display: flex;
+                justify-content: center;
+                gap: 4px;
+                padding: 6px 8px calc(6px + env(safe-area-inset-bottom,0px));
+                z-index: 5
+            }
+
+            nav button {
+                flex: 1;
+                max-width: 160px;
+                background: none;
+                border: 0;
+                border-radius: 10px;
+                padding: 8px 4px;
+                font-size: 13px;
+                font-weight: 600;
+                color: var(--mut);
+                cursor: pointer
+            }
+
+            nav button b {
+                display: block;
+                font-size: 20px;
+                line-height: 1.2
+            }
+
+            nav button[aria-current=page] {
+                background: var(--acc);
+                color: var(--accink)
+            }
+
+            .card {
+                background: var(--card);
+                border: 1px solid var(--line);
+                border-radius: 14px;
+                padding: 16px;
+                margin: 0 0 12px
+            }
+
+            .row {
+                display: flex;
+                gap: 10px;
+                flex-wrap: wrap;
+                align-items: center
+            }
+
+            .grid {
+                display: grid;
+                gap: 12px;
+                grid-template-columns: repeat(auto-fill,minmax(280px,1fr))
+            }
+
+            .tag {
+                font-size: 12px;
+                font-weight: 600;
+                padding: 2px 9px;
+                border-radius: 99px;
+                border: 1px solid currentColor
+            }
+
+            .gov {
+                color: var(--gov)
+            }
+
+            .pvt {
+                color: var(--pvt)
+            }
+
+            .mut {
+                color: var(--mut)
+            }
+
+            .small {
+                font-size: 13px
+            }
+
+            .btn {
+                background: var(--ink);
+                color: var(--bg);
+                border: 0;
+                border-radius: 10px;
+                padding: 10px 16px;
+                font-weight: 600;
+                cursor: pointer
+            }
+
+            .btn.acc {
+                background: var(--acc);
+                color: var(--accink)
+            }
+
+            .btn.ghost {
+                background: none;
+                border: 1px solid var(--line);
+                color: var(--ink)
+            }
+
+            .btn:disabled {
+                opacity: .45;
+                cursor: not-allowed
+            }
+
+            input,select {
+                width: 100%;
+                padding: 10px 12px;
+                border: 1px solid var(--line);
+                border-radius: 10px;
+                background: var(--card)
+            }
+
+            label {
+                display: block;
+                font-weight: 600;
+                font-size: 14px;
+                margin: 12px 0 4px
+            }
+
+            .chk {
+                display: flex;
+                gap: 10px;
+                align-items: flex-start;
+                font-weight: 400;
+                margin: 8px 0
+            }
+
+            .chk input {
+                width: 20px;
+                height: 20px;
+                margin-top: 2px;
+                flex: none
+            }
+
+            .filters {
+                display: grid;
+                gap: 8px;
+                grid-template-columns: 2fr 1fr 1fr 1fr;
+                margin-bottom: 12px
+            }
+
+            @media(max-width: 640px) {
+                .filters {
+                    grid-template-columns:1fr 1fr
+                }
+
+                .filters input {
+                    grid-column: 1/-1
+                }
+            }
+
+            .meter {
+                display: flex;
+                height: 22px;
+                border-radius: 99px;
+                overflow: hidden;
+                background: var(--line);
+                margin: 10px 0 6px
+            }
+
+            .meter span {
+                display: block;
+                height: 100%
+            }
+
+            .big {
+                font-family: "Bricolage Grotesque",sans-serif;
+                font-weight: 800;
+                font-size: 56px;
+                line-height: 1
+            }
+
+            .bk {
+                display: grid;
+                grid-template-columns: 12px 1fr auto;
+                gap: 8px;
+                align-items: center;
+                font-size: 14px;
+                margin: 4px 0
+            }
+
+            .bk i {
+                width: 12px;
+                height: 12px;
+                border-radius: 3px
+            }
+
+            dialog {
+                border: 0;
+                border-radius: 16px;
+                padding: 0;
+                max-width: 560px;
+                width: calc(100% - 24px);
+                background: var(--card);
+                color: var(--ink)
+            }
+
+            dialog::backdrop {
+                background: rgba(10,15,30,.6)
+            }
+
+            .dlg {
+                padding: 20px;
+                max-height: 85vh;
+                overflow: auto
+            }
+
+            .pref {
+                display: flex;
+                gap: 10px;
+                align-items: center;
+                justify-content: space-between
+            }
+
+            .rank {
+                font-family: "Bricolage Grotesque",sans-serif;
+                font-weight: 800;
+                font-size: 26px;
+                width: 34px;
+                color: var(--acc)
+            }
+
+            .st {
+                font-weight: 600
+            }
+
+            .st.ok {
+                color: var(--ok)
+            }
+
+            .st.warn {
+                color: var(--warn)
+            }
+
+            .st.bad {
+                color: var(--bad)
+            }
+
+            .toast {
+                position: fixed;
+                left: 50%;
+                bottom: 96px;
+                transform: translateX(-50%);
+                background: var(--ink);
+                color: var(--bg);
+                padding: 10px 16px;
+                border-radius: 10px;
+                z-index: 9;
+                font-weight: 600;
+                max-width: 90%
+            }
+
+            .banner {
+                position: sticky;
+                top: env(safe-area-inset-top,0px);
+                z-index: 11;
+                background: var(--acc);
+                color: var(--accink);
+                text-align: center;
+                font-weight: 600;
+                font-size: 14px;
+                padding: 8px 12px
+            }
+
+            body::before {
+                content: "";
+                position: fixed;
+                inset: 0 0 auto;
+                height: env(safe-area-inset-top,0px);
+                background: var(--acc);
+                z-index: 10
+            }
+
+            #nav:empty {
+                display: none
+            }
+
+            .hidden {
+                display: none
+            }
+
+            /* Government-portal theme */
+            :root {
+                --acc: #0b5cad;
+                --accink: #fff;
+                --navy: #0b2e5c;
+                --bg: #ffffff;
+                --tint: #eef4fc;
+                --line: #c5d3ea;
+                --ink: #14213d;
+                --gov: #0b5cad;
+                --pvt: #0e7490
+            }
+
+            @media (prefers-color-scheme: dark) {
+                :root:not([data-theme="light"]) {
+                    --acc:#5ea3ee;
+                    --accink: #0b1b33;
+                    --navy: #0a1a33;
+                    --tint: #1d2a47
+                }
+
+                :root:not([data-theme="light"]) .banner {
+                    background: #3a2d0a;
+                    color: #ffe29a;
+                    border-color: #5a4512
+                }
+            }
+
+            :root[data-theme="dark"] {
+                --acc: #5ea3ee;
+                --accink: #0b1b33;
+                --navy: #0a1a33;
+                --tint: #1d2a47
+            }
+
+            :root[data-theme="dark"] .banner {
+                background: #3a2d0a;
+                color: #ffe29a;
+                border-color: #5a4512
+            }
+
+            body {
+                font-family: "Public Sans","Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",sans-serif
+            }
+
+            h1,h2,h3,.brand,.big,.rank {
+                font-family: "Public Sans","Noto Sans Devanagari",system-ui,sans-serif;
+                font-weight: 700
+            }
+
+            body::before {
+                background: var(--navy)
+            }
+
+            .tri {
+                height: 5px;
+                background: linear-gradient(90deg,#ff9933 33.3%,#fff 33.3% 66.6%,#138808 66.6%)
+            }
+
+            header.site {
+                max-width: none;
+                margin: 0;
+                background: var(--navy);
+                color: #fff;
+                padding: 12px 16px
+            }
+
+            .hin {
+                max-width: 960px;
+                margin: auto;
+                display: flex;
+                align-items: center;
+                gap: 12px
+            }
+
+            .seal {
+                width: 44px;
+                height: 44px;
+                border-radius: 50%;
+                background: #fff;
+                display: grid;
+                place-items: center;
+                font-size: 24px;
+                flex: none
+            }
+
+            .brand {
+                flex: 1;
+                font-size: 20px;
+                line-height: 1.2
+            }
+
+            .brand small {
+                display: block;
+                font-weight: 400;
+                font-size: 12px;
+                opacity: .85;
+                margin-top: 2px
+            }
+
+            .site .btn.ghost {
+                color: #fff;
+                border-color: rgba(255,255,255,.55)
+            }
+
+            .banner {
+                background: #fff3cd;
+                color: #6b4200;
+                border-bottom: 1px solid #f0d58a;
+                text-align: left;
+                font-weight: 500;
+                font-size: 14px;
+                padding: 8px 16px
+            }
+
+            .banner .nt {
+                background: #b91c1c;
+                color: #fff;
+                font-size: 11px;
+                text-transform: uppercase;
+                letter-spacing: .04em;
+                padding: 2px 8px;
+                border-radius: 3px;
+                margin-right: 8px
+            }
+
+            .card {
+                border-radius: 6px;
+                box-shadow: 0 1px 2px rgba(11,46,92,.08)
+            }
+
+            .btn,input,select {
+                border-radius: 4px
+            }
+
+            .tag {
+                border-radius: 3px
+            }
+
+            .btn {
+                background: var(--navy);
+                color: #fff
+            }
+
+            .btn.acc {
+                background: var(--acc);
+                color: var(--accink)
+            }
+
+            .btn.ghost {
+                background: none;
+                color: var(--ink)
+            }
+
+            nav {
+                border-top: 3px solid var(--navy)
+            }
+
+            nav button {
+                border-radius: 4px
+            }
+
+            nav button small {
+                display: block;
+                font-size: 11px;
+                font-weight: 400
+            }
+
+            nav button[aria-current=page] {
+                background: var(--navy);
+                color: #fff
+            }
+
+            .hero {
+                padding: 0
+            }
+
+            .hero h1 {
+                font-size: clamp(24px,4.5vw,34px);
+                max-width: none
+            }
+
+            .hero p {
+                max-width: none
+            }
+
+            .hi {
+                display: block;
+                font-weight: 600;
+                font-size: .62em;
+                color: var(--mut);
+                margin-top: 6px
+            }
+
+            .lg {
+                display: grid;
+                gap: 16px;
+                grid-template-columns: 1.25fr 1fr;
+                align-items: start;
+                margin-bottom: 8px
+            }
+
+            @media(max-width: 720px) {
+                .lg {
+                    grid-template-columns:1fr
+                }
+            }
+
+            .steps {
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+                margin-top: 14px
+            }
+
+            .steps span {
+                background: var(--card);
+                border: 1px solid var(--line);
+                border-left: 4px solid var(--acc);
+                padding: 6px 10px;
+                font-size: 13px;
+                font-weight: 600;
+                border-radius: 4px
+            }
+
+            .sec {
+                font-size: 18px;
+                margin: 22px 0 10px;
+                padding-bottom: 6px;
+                border-bottom: 2px solid var(--navy)
+            }
+
+            .faq {
+                padding: 0
+            }
+
+            .faq summary {
+                cursor: pointer;
+                padding: 14px 16px;
+                font-weight: 600
+            }
+
+            .faq p {
+                margin: 0;
+                padding: 0 16px 14px;
+                color: var(--mut)
+            }
+
+            .foot {
+                background: var(--navy);
+                color: #dbe6f7;
+                text-align: center;
+                font-size: 13px;
+                padding: 16px;
+                margin-top: 24px
+            }
+
+            .foot div+div {
+                opacity: .75;
+                margin-top: 4px
+            }
+
+            .doc {
+                display: flex;
+                gap: 12px;
+                align-items: center;
+                justify-content: space-between;
+                border: 1px dashed var(--acc);
+                background: var(--tint);
+                border-radius: 6px;
+                padding: 10px 12px;
+                margin: 8px 0
+            }
+
+            .req {
+                color: var(--bad)
+            }
+
+            .ml summary {
+                cursor: pointer;
+                font-weight: 600;
+                color: var(--acc);
+                margin-top: 12px
+            }
+
+            .tw {
+                max-height: 320px;
+                overflow: auto;
+                position: relative;
+                border: 1px solid var(--line);
+                border-radius: 6px;
+                margin: 8px 0
+            }
+
+            .mt {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 14px
+            }
+
+            .mt th {
+                position: sticky;
+                top: 0;
+                background: var(--navy);
+                color: #fff;
+                text-align: left;
+                padding: 8px
+            }
+
+            .mt td {
+                padding: 7px 8px;
+                border-top: 1px solid var(--line)
+            }
+
+            .mt tr.me td {
+                background: var(--tint);
+                font-weight: 700
+            }
+
+            .mt tr.me td:first-child {
+                box-shadow: inset 3px 0 0 var(--acc)
+            }
+
+            @media print {
+                nav,.banner,header.site,.foot,.noprint,.tri {
+                    display: none!important
+                }
+
+                .tw {
+                    max-height: none
+                }
+            }
+
+            .up {
+                display: inline-block;
+                margin: 0;
+                font-size: 14px;
+                cursor: pointer;
+                white-space: nowrap;
+                position: relative
+            }
+
+            .up:focus-within {
+                outline: 3px solid var(--acc);
+                outline-offset: 2px
+            }
+
+            .vh {
+                position: absolute;
+                opacity: 0;
+                width: 1px;
+                height: 1px
+            }
+
+            .crit {
+                border: 1px solid var(--line);
+                border-radius: 6px;
+                padding: 4px 12px;
+                margin: 8px 0
+            }
+
+            .crit.on {
+                border-color: var(--acc);
+                background: var(--tint)
+            }
+
+            .crit .chk {
+                margin: 8px 0
+            }
+
+            .pt {
+                background: var(--acc);
+                color: var(--accink);
+                font-size: 12px;
+                padding: 1px 8px;
+                border-radius: 99px;
+                margin-left: 8px
+            }
+
+            .cr {
+                display: flex;
+                justify-content: space-between;
+                gap: 12px;
+                background: var(--tint);
+                border-radius: 6px;
+                padding: 10px 12px;
+                margin: 8px 0;
+                font-weight: 500
+            }
+
+            /* Always light: white background on every device and theme */
+            :root,:root:not([data-theme="light"]),:root[data-theme="dark"] {
+                --bg: #fff;
+                --card: #fff;
+                --ink: #14213d;
+                --mut: #5b6478;
+                --line: #c5d3ea;
+                --acc: #0b5cad;
+                --accink: #fff;
+                --navy: #0b2e5c;
+                --tint: #eef4fc;
+                --gov: #0b5cad;
+                --pvt: #0e7490;
+                --ok: #15803d;
+                --warn: #b45309;
+                --bad: #b91c1c;
+                color-scheme: light
+            }
+
+            :root:not([data-theme="light"]) .banner,:root[data-theme="dark"] .banner {
+                background: #fff3cd;
+                color: #6b4200;
+                border-color: #f0d58a
+            }
+
+            html,body {
+                background: #fff
+            }
+
+            .ml {
+                margin-top: 12px;
+                border: 1px solid var(--line);
+                border-radius: 6px;
+                overflow: hidden
+            }
+
+            .ml summary {
+                cursor: pointer;
+                padding: 10px 12px;
+                font-weight: 600;
+                background: var(--tint);
+                color: var(--navy)
+            }
+
+            .mlh {
+                padding: 10px 12px;
+                border-bottom: 1px solid var(--line)
+            }
+
+            .tw {
+                max-height: 320px;
+                overflow: auto
+            }
+
+            .ml table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 14px
+            }
+
+            .ml th {
+                position: sticky;
+                top: 0;
+                background: var(--navy);
+                color: #fff;
+                text-align: left;
+                padding: 8px 12px
+            }
+
+            .ml td {
+                padding: 7px 12px;
+                border-bottom: 1px solid var(--line);
+                white-space: nowrap
+            }
+
+            .ml tr.me td {
+                background: #fff3cd;
+                color: #14213d;
+                font-weight: 600
+            }
+        </style>
+    </head>
+    <body>
+        <div class="tri"></div>
+        <header class="site">
+            <div class="hin">
+                <div class="seal" aria-hidden="true">🏛️</div>
+                <div class="brand">
+                    DaakhilaOne<small>Unified Nursery–Class 1 Admission Portal · एकीकृत प्रवेश पोर्टल</small>
+                </div>
+                <button class="btn ghost hidden" id="logout">Log out</button>
+            </div>
+        </header>
+        <div class="banner" id="banner"></div>
+        <main id="app"></main>
+        <footer class="foot">
+            <div>Helpdesk: help@dschoolstarter.example · Mon–Fri, 9:30 AM – 6:00 PM</div>
+            <div>Not an official Government of NCT of Delhi website.</div>
+        </footer>
+        <nav id="nav"></nav>
+        <script>
+            /* ---------- Demo data (a real build loads this from the school registry) ---------- */
+            const SCHOOLS = [{
+                id: 1,
+                n: "Government Sarvodaya Kanya Vidyalaya",
+                a: "Rohini Sec-11",
+                t: "Govt",
+                b: "State (Delhi Board)",
+                m: "Hindi / English",
+                fee: 0,
+                seats: 60,
+                d: 0.8,
+                cut: 78,
+                cls: "Nursery–Class 12",
+                fac: ["Free uniform & books", "Mid-day meal", "Smart classes"],
+                ab: "Girls’ school with strong primary wing. No tuition fee."
+            }, {
+                id: 2,
+                n: "Government Co-Ed Primary School",
+                a: "Pitampura",
+                t: "Govt",
+                b: "State (Delhi Board)",
+                m: "Hindi",
+                fee: 0,
+                seats: 80,
+                d: 2.4,
+                cut: 52,
+                cls: "Nursery–Class 5",
+                fac: ["Free books", "Mid-day meal", "Playground"],
+                ab: "Neighbourhood primary school with low student-teacher ratio."
+            }, {
+                id: 3,
+                n: "Kendriya Vidyalaya No. 2",
+                a: "Delhi Cantt",
+                t: "Govt",
+                b: "CBSE",
+                m: "English / Hindi",
+                fee: 1100,
+                seats: 40,
+                d: 7.5,
+                cut: 88,
+                cls: "Class 1–12",
+                fac: ["Science labs", "Sports complex", "Transferable-job priority"],
+                ab: "Central government school. Class 1 entry only."
+            }, {
+                id: 4,
+                n: "Green Valley Public School",
+                a: "Rohini Sec-9",
+                t: "Private",
+                b: "CBSE",
+                m: "English",
+                fee: 4800,
+                seats: 70,
+                d: 1.9,
+                cut: 74,
+                cls: "Nursery–Class 12",
+                fac: ["AC classrooms", "Swimming pool", "School bus", "Activity clubs"],
+                ab: "Co-ed school with a play-based early years programme."
+            }, {
+                id: 5,
+                n: "St. Anselm’s Convent",
+                a: "Pitampura",
+                t: "Private",
+                b: "ICSE",
+                m: "English",
+                fee: 6200,
+                seats: 50,
+                d: 3.1,
+                cut: 81,
+                cls: "Nursery–Class 10",
+                fac: ["Library", "Music & art rooms", "School bus"],
+                ab: "Convent school known for language and arts."
+            }, {
+                id: 6,
+                n: "Little Scholars International",
+                a: "Model Town",
+                t: "Private",
+                b: "IB (PYP)",
+                m: "English",
+                fee: 11500,
+                seats: 30,
+                d: 9.2,
+                cut: 60,
+                cls: "Nursery–Class 8",
+                fac: ["Inquiry-based learning", "Indoor sports", "Counsellor"],
+                ab: "IB Primary Years Programme. Higher fee."
+            }, {
+                id: 7,
+                n: "Bal Bharti Public School",
+                a: "Rohini Sec-14",
+                t: "Private",
+                b: "CBSE",
+                m: "English / Hindi",
+                fee: 3600,
+                seats: 90,
+                d: 5.2,
+                cut: 58,
+                cls: "Nursery–Class 12",
+                fac: ["Computer lab", "Sports ground", "School bus"],
+                ab: "Large school with a wide neighbourhood intake."
+            }, {
+                id: 8,
+                n: "Rainbow Montessori House",
+                a: "Shalimar Bagh",
+                t: "Private",
+                b: "CBSE",
+                m: "English",
+                fee: 3200,
+                seats: 25,
+                d: 4.4,
+                cut: 46,
+                cls: "Nursery–Class 5",
+                fac: ["Montessori method", "CCTV", "Day care"],
+                ab: "Small, Montessori-led early years school."
+            }];
+
+            const CRIT = [{
+                k: "dist",
+                l: "Distance from home",
+                max: 30,
+                c: "#0b5cad"
+            }, {
+                k: "ews",
+                l: "EWS / Disadvantaged Group (DG)",
+                max: 20,
+                c: "#0e7490",
+                doc: "Income or caste certificate"
+            }, {
+                k: "cwsn",
+                l: "Child with special needs (CWSN)",
+                max: 15,
+                c: "#7c3aed",
+                doc: "Disability certificate"
+            }, {
+                k: "girl",
+                l: "Girl child",
+                max: 10,
+                c: "#e11d48"
+            }, {
+                k: "sp",
+                l: "Single parent / orphan",
+                max: 10,
+                c: "#0891b2",
+                doc: "Death certificate, court order or orphan certificate"
+            }, {
+                k: "armed",
+                l: "Ward of armed forces / police martyr",
+                max: 5,
+                c: "#ca8a04",
+                doc: "Service or martyr certificate"
+            }, {
+                k: "pdis",
+                l: "Parent with disability",
+                max: 5,
+                c: "#64748b",
+                doc: "Parent’s disability certificate"
+            }, {
+                k: "fgl",
+                l: "First-generation learner",
+                max: 5,
+                c: "#15803d",
+                doc: "Self-declaration affidavit"
+            }];
+
+            /* ---------- State ---------- */
+            let S = {
+                view: "schools",
+                profile: null,
+                prefs: [],
+                kids: [{
+                    profile: null,
+                    prefs: []
+                }],
+                cur: 0,
+                draft: null,
+                user: null,
+                step: "phone",
+                pending: "",
+                q: "",
+                type: "",
+                board: "",
+                fee: ""
+            };
+            try {
+                const x = localStorage.getItem("ss2");
+                if (x)
+                    S = {
+                        ...S,
+                        ...JSON.parse(x)
+                    }
+            } catch (e) {}
+            if (!S.kids || !S.kids.length)
+                S.kids = [{
+                    profile: null,
+                    prefs: []
+                }];
+            S.cur = S.cur || 0;
+            S.profile = S.kids[S.cur].profile;
+            S.prefs = S.kids[S.cur].prefs;
+            S.draft = null;
+            function syncKid() {
+                S.kids[S.cur] = {
+                    profile: S.profile,
+                    prefs: S.prefs
+                }
+            }
+            const save = () => {
+                syncKid();
+                try {
+                    localStorage.setItem("ss2", JSON.stringify({
+                        kids: S.kids,
+                        cur: S.cur,
+                        user: S.user
+                    }))
+                } catch (e) {}
+            }
+            ;
+            const $ = s => document.querySelector(s)
+              , money = n => n ? "₹" + n.toLocaleString("en-IN") + "/month" : "Free";
+            const esc = s => String(s).replace(/[&<>"]/g, c => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;"
+            }[c]));
+            function toast(m) {
+                const t = document.createElement("div");
+                t.className = "toast";
+                t.textContent = m;
+                document.body.append(t);
+                setTimeout( () => t.remove(), 2200)
+            }
+
+            /* ---------- Scoring (100 points, same rules for every school) ---------- */
+            function distPts(d) {
+                return d <= 1 ? 30 : d <= 3 ? 22 : d <= 6 ? 14 : d <= 10 ? 6 : 0
+            }
+            function score(sc) {
+                const p = S.profile
+                  , f = p.flags;
+                const b = {
+                    dist: distPts(sc.d),
+                    ews: f.ews ? 20 : 0,
+                    cwsn: f.cwsn ? 15 : 0,
+                    girl: p.gender === "Girl" ? 10 : 0,
+                    sp: f.sp ? 10 : 0,
+                    armed: f.armed ? 5 : 0,
+                    pdis: f.pdis ? 5 : 0,
+                    fgl: f.fgl ? 5 : 0
+                };
+                b.total = Object.values(b).reduce( (a, c) => a + c, 0);
+                return b
+            }
+            function ageOn(dob) {
+                const d = new Date(dob)
+                  , r = new Date("2027-03-31");
+                let a = r.getFullYear() - d.getFullYear();
+                if (r < new Date(r.getFullYear(),d.getMonth(),d.getDate()))
+                    a--;
+                return a
+            }
+            const minAge = {
+                "Nursery": 3,
+                "KG": 4,
+                "Class 1": 5
+            };
+
+            /* ---------- Dates, banner, login ---------- */
+            const OPEN = new Date("2026-12-01T00:00:00")
+              , CLOSE = new Date("2027-01-15T23:59:59")
+              , RES = new Date("2027-02-10T10:00:00");
+            let demoDone = false;
+            const fmt = d => d.toLocaleDateString("en-IN", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+            function banner() {
+                const days = Math.ceil((OPEN - new Date()) / 864e5);
+                $("#banner").innerHTML = '<b class="nt">Important Notice</b>' + (days > 0 ? "Admissions start on 1 December 2026 (" + (days === 1 ? "tomorrow" : "in " + days + " days") + ") · प्रवेश 1 दिसंबर 2026 से प्रारंभ" : "Admissions started on 1 December 2026 · last date " + fmt(CLOSE) + " · प्रवेश प्रारंभ")
+            }
+            function faq() {
+                const q = [["Who can apply under EWS / DG / CWSN?", "Children from Economically Weaker Section and Disadvantaged Group families below the prescribed income limit, and children with special needs. EWS/DG children receive 20 points and CWSN children 15 points on this platform."], ["Which documents are needed?", "Birth certificate, address proof, income certificate, caste certificate (if applicable), disability certificate (for CWSN) and recent photographs."], ["Can I edit my application?", "Yes, until you submit it finally. After final submission no changes are permitted."], ["When will results be declared?", "On the date shown in the Result tab. Please check the portal regularly for updates."]];
+                return `<h2 class="sec">Frequently Asked Questions · अक्सर पूछे जाने वाले प्रश्न</h2>` + q.map( ([a,b]) => `<details class="card faq"><summary>${a}</summary><p>${b}</p></details>`).join("")
+            }
+            function login() {
+                const hero = `<div class="hero" style="padding:8px 0 16px"><h1>Online Admission for Nursery, KG and Class 1<span class="hi">नर्सरी, केजी एवं कक्षा 1 हेतु ऑनलाइन प्रवेश</span></h1><p>Register once, rank the government and private schools you want, and every application is scored on the same open 100-point scale.</p><div class="steps"><span>1 Login</span><span>2 Register child</span><span>3 Choose schools</span><span>4 Result</span></div></div>`;
+                return `<div class="lg"><div>` + hero + `</div><div class="card">` + (S.step === "phone" ? `<h2 style="font-size:22px">Log in with your mobile number</h2><label for="lp">Mobile number</label><input id="lp" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10-digit number"><button class="btn acc" id="sendOtp" style="margin-top:14px;width:100%">Send OTP</button>` : `<h2 style="font-size:22px">Enter the OTP</h2><p class="small mut">Sent to +91 ${esc(S.pending)}. Demo OTP: 123456</p><label for="lo">6-digit OTP</label><input id="lo" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><button class="btn acc" id="verify" style="margin-top:14px;width:100%">Verify and continue</button><button class="btn ghost" id="chg" style="margin-top:8px;width:100%">Change number</button>`) + `</div></div>` + faq()
+            }
+            function bindLogin() {
+                const sb = $("#sendOtp");
+                if (sb)
+                    sb.onclick = () => {
+                        const p = $("#lp").value.trim();
+                        if (!/^[6-9]\d{9}$/.test(p)) {
+                            toast("Enter a valid 10-digit mobile number");
+                            return
+                        }
+                        S.pending = p;
+                        S.step = "otp";
+                        render()
+                    }
+                    ;
+                const vb = $("#verify");
+                if (vb) {
+                    vb.onclick = () => {
+                        if ($("#lo").value.trim() !== "123456") {
+                            toast("Wrong OTP. Demo OTP is 123456");
+                            return
+                        }
+                        S.user = S.pending;
+                        S.step = "phone";
+                        S.view = "schools";
+                        save();
+                        render();
+                        scrollTo(0, 0)
+                    }
+                    ;
+                    $("#chg").onclick = () => {
+                        S.step = "phone";
+                        render()
+                    }
+                }
+            }
+            function timeline() {
+                const now = new Date()
+                  , days = Math.ceil((RES - now) / 864e5);
+                const ev = [["Applications open", OPEN], ["Applications close", CLOSE], ["Public lottery for tied points", new Date("2027-01-25")], ["Results published", RES]];
+                return `<div class="card"><h2 style="font-size:22px">Results not published yet</h2><p>Results will be published on <b>${fmt(RES)}</b> (${days} days to go). You will get an SMS on +91 ${esc(S.user)}.</p>` + ev.map( ([l,d]) => `<div class="bk"><i style="background:${now >= d ? "var(--ok)" : "var(--line)"}"></i><span>${l}</span><b>${fmt(d)}</b></div>`).join("") + `<p class="small" style="margin-top:12px">${S.profile ? "✔ Child registered" : "✘ Child not registered yet"} · ${S.prefs.length} school${S.prefs.length === 1 ? "" : "s"} chosen</p><p class="small mut">On result day you will see your points, your rank and the merit list for each school you chose.</p><button class="btn ghost" id="demoRes">Demo: preview result day</button></div>`
+            }
+
+            /* ---------- Children, documents, eligibility ---------- */
+            function blank(par) {
+                return {
+                    child: "",
+                    dob: "",
+                    gender: "Girl",
+                    cls: "Nursery",
+                    parent: par ? par.parent : "",
+                    phone: S.user || "",
+                    addr: par ? par.addr : "",
+                    flags: {},
+                    docs: par && par.docs.addr ? {
+                        addr: par.docs.addr
+                    } : {}
+                }
+            }
+            function useKid(i) {
+                syncKid();
+                S.cur = i;
+                S.profile = S.kids[i].profile;
+                S.prefs = S.kids[i].prefs;
+                S.draft = null
+            }
+            function addSibling() {
+                if (!S.profile) {
+                    toast("Save this child first");
+                    return
+                }
+                syncKid();
+                const par = S.profile;
+                S.kids.push({
+                    profile: null,
+                    prefs: []
+                });
+                S.cur = S.kids.length - 1;
+                S.profile = null;
+                S.prefs = [];
+                S.draft = blank(par);
+                S.view = "register";
+                render();
+                scrollTo(0, 0)
+            }
+            function rmKid() {
+                S.kids.splice(S.cur, 1);
+                S.cur = 0;
+                S.profile = S.kids[0].profile;
+                S.prefs = S.kids[0].prefs;
+                S.draft = null;
+                save();
+                render()
+            }
+            function kidTabs(add) {
+                const cur = S.draft || S.profile;
+                return `<div class="row" style="margin-bottom:12px">${S.kids.map( (k, i) => `<button class="btn ${i === S.cur ? "" : "ghost"}" data-kid="${i}">${esc(((i === S.cur ? cur : k.profile) || {}).child || "Child " + (i + 1))}</button>`).join("")}${add ? `<button class="btn acc" id="addSib">+ Add sibling</button>` : ""}</div>`
+            }
+            function head() {
+                return S.kids.length > 1 ? kidTabs(0) : ""
+            }
+            function schools() {
+                return head() + schoolsBody()
+            }
+            function prefs() {
+                return head() + prefsBody()
+            }
+            function result() {
+                return head() + resultBody()
+            }
+            function docRow(key, label) {
+                const p = S.draft || S.profile || blank()
+                  , f = p.docs[key];
+                return `<div class="doc"><div><b>${label}</b><span class="req"> *</span><div class="small mut">${f ? "✔ " + esc(f) : "PDF, JPG or PNG · max 2 MB"}</div></div><label class="btn ghost up">${f ? "Replace" : "Upload"}<input class="vh" type="file" data-doc="${key}" accept=".pdf,.jpg,.jpeg,.png"></label></div>`
+            }
+            function register() {
+                const p = S.draft || S.profile || blank()
+                  , f = p.flags
+                  , n = S.cur + 1;
+                return kidTabs(1) + `<div class="card"><h2 class="sec" style="margin-top:0">Child ${n} · Details</h2>
+  <label for="c">Child’s full name (as on birth certificate)</label><input id="c" value="${esc(p.child)}">
+  <div class="row"><div style="flex:1;min-width:140px"><label for="dob">Date of birth</label><input id="dob" type="date" value="${p.dob}"></div>
+  <div style="flex:1;min-width:140px"><label for="g">Gender</label><select id="g">${["Girl", "Boy", "Other"].map(x => `<option ${p.gender === x ? "selected" : ""}>${x}</option>`).join("")}</select></div>
+  <div style="flex:1;min-width:140px"><label for="cl">Applying for</label><select id="cl">${["Nursery", "KG", "Class 1"].map(x => `<option ${p.cls === x ? "selected" : ""}>${x}</option>`).join("")}</select></div></div>
+  <h2 class="sec">Parent / guardian · अभिभावक</h2>
+  <label for="pn">Parent / guardian name</label><input id="pn" value="${esc(p.parent)}">
+  <label for="ph">Mobile number</label><input id="ph" inputmode="numeric" maxlength="10" value="${esc(p.phone)}">
+  <label for="ad">Home address</label><input id="ad" placeholder="Pinned on map to measure distance" value="${esc(p.addr)}">
+  <h2 class="sec">Identity documents · पहचान दस्तावेज़</h2>
+  ${docRow("aadhaar", "Child’s Aadhaar card")}${docRow("birth", "Birth certificate")}${docRow("addr", "Address proof (used to measure distance)")}
+  <h2 class="sec">Eligibility Criteria &amp; Points · पात्रता मानदंड एवं अंक</h2>
+  <p class="small mut">Every child gets an equal chance. Points reward need and fairness only, never a family’s link to a school. Tick only what applies. A supporting document must be uploaded for each ticked criterion. Points are confirmed after verification, and a false claim cancels the application.</p>
+  <div class="cr"><span>📍 Distance from home (calculated from address)</span><b>up to 30</b></div>
+  <div class="cr"><span>👧 Girl child (from details above)</span><b>10</b></div>
+  ${CRIT.filter(c => c.doc).map(c => `<div class="crit ${f[c.k] ? "on" : ""}"><label class="chk"><input type="checkbox" data-flag="${c.k}" ${f[c.k] ? "checked" : ""}><span>${c.l}<b class="pt">${c.max} pts</b></span></label>${f[c.k] ? docRow("f_" + c.k, "Upload: " + c.doc) : ""}</div>`).join("")}
+  <div class="row" style="margin-top:16px"><button class="btn acc" id="saveKid">Save child ${n}</button>${S.kids.length > 1 ? `<button class="btn ghost" id="rmKid">Remove this child</button>` : ""}</div></div>`
+            }
+            function readForm() {
+                const b = S.draft || S.profile || blank()
+                  , g = id => ($(id) ? $(id).value.trim() : "")
+                  , flags = {};
+                document.querySelectorAll("[data-flag]").forEach(x => flags[x.dataset.flag] = x.checked);
+                return {
+                    ...b,
+                    child: g("#c"),
+                    dob: g("#dob"),
+                    gender: g("#g") || b.gender,
+                    cls: g("#cl") || b.cls,
+                    parent: g("#pn"),
+                    phone: g("#ph"),
+                    addr: g("#ad"),
+                    flags,
+                    docs: {
+                        ...b.docs
+                    }
+                }
+            }
+            function saveKid() {
+                const d = readForm();
+                if (!d.child || !d.dob || !d.parent)
+                    return toast("Add child name, date of birth and parent name");
+                if (!/^[6-9]\d{9}$/.test(d.phone))
+                    return toast("Enter a valid 10-digit mobile number");
+                const nm = {
+                    aadhaar: "the child’s Aadhaar card",
+                    birth: "the birth certificate",
+                    addr: "address proof"
+                };
+                for (const k in nm)
+                    if (!d.docs[k])
+                        return toast("Upload " + nm[k]);
+                for (const c of CRIT)
+                    if (c.doc && d.flags[c.k] && !d.docs["f_" + c.k])
+                        return toast("Upload proof for: " + c.l);
+                S.profile = d;
+                S.draft = null;
+                save();
+                toast("Child " + (S.cur + 1) + " saved");
+                S.view = "schools";
+                render();
+                scrollTo(0, 0)
+            }
+
+            /* ---------- Merit lists & result ---------- */
+            function merit(s) {
+                let h = s.id * 7919;
+                const r = () => (h = h * 48271 % 2147483647) / 2147483647
+                  , n = Math.round(s.seats * 2.2)
+                  , a = [];
+                for (let i = 0; i < n; i++) {
+                    const v = i < s.seats ? s.cut + (s.seats - 1 - i) * (97 - s.cut) / s.seats : s.cut - (i - s.seats + 1) * s.cut / (n - s.seats + 1);
+                    a.push(Math.max(8, Math.min(98, Math.round(v + (r() - .5) * 3))))
+                }
+                return a.sort( (x, y) => y - x).map(pts => ({
+                    pts,
+                    no: "DA27-" + s.id + String(1000 + Math.floor(r() * 9000))
+                }))
+            }
+            function board(s, my) {
+                const L = merit(s)
+                  , pos = L.filter(a => a.pts > my).length;
+                L.splice(pos, 0, {
+                    pts: my,
+                    no: "Your child",
+                    me: 1
+                });
+                let i = 0;
+                while (i < L.length) {
+                    let j = i;
+                    while (j + 1 < L.length && L[j + 1].pts === L[i].pts)
+                        j++;
+                    for (let k = i; k <= j; k++) {
+                        L[k].rank = i + 1;
+                        L[k].st = j + 1 <= s.seats ? "Selected" : i + 1 <= s.seats ? "Lottery" : "Waitlist " + (i + 1 - s.seats)
+                    }
+                    i = j + 1
+                }
+                return L
+            }
+            function resultBody() {
+                if (!(demoDone || new Date() >= RES))
+                    return timeline();
+                if (!S.profile)
+                    return `<div class="card"><h2 style="font-size:22px">Add your child first</h2><p class="mut">Your rank is worked out from the child profile.</p><button class="btn acc" data-go="register">Register child</button></div>`;
+                if (!S.prefs.length)
+                    return `<div class="card"><h2 style="font-size:22px">Choose schools first</h2><button class="btn acc" data-go="schools">Browse schools</button></div>`;
+                const p = S.profile;
+                let top = null;
+                const rows = S.prefs.map( (id, i) => {
+                    const s = SCHOOLS.find(x => x.id === id)
+                      , b = score(s)
+                      , L = board(s, b.total)
+                      , me = L.find(a => a.me);
+                    const k = me.st === "Selected" ? "ok" : me.st === "Lottery" ? "warn" : "bad"
+                      , label = k === "ok" ? "Provisionally allotted" : k === "warn" ? "Tied at cut-off · lottery" : me.st;
+                    if (!top && k !== "bad")
+                        top = {
+                            s,
+                            me,
+                            k,
+                            N: L.length
+                        };
+                    return `<div class="card"><div class="row" style="justify-content:space-between"><b>${i + 1}. ${esc(s.n)}</b><span class="big" style="font-size:30px">${b.total}<span class="small mut">/100</span></span></div>
+    <div class="meter" role="img" aria-label="${b.total} points">${CRIT.map(c => `<span style="width:${b[c.k]}%;background:${c.c}"></span>`).join("")}</div>
+    ${CRIT.filter(c => b[c.k] > 0).map(c => `<div class="bk"><i style="background:${c.c}"></i><span>${c.l}</span><b>${b[c.k]} / ${c.max}</b></div>`).join("")}
+    <div style="margin-top:10px">Your rank: <b>${me.rank}</b> of ${L.length} applicants · ${s.seats} seats · <span class="st ${k}">${label}</span></div>
+    <details class="ml"><summary>View merit list · ${L.length} applicants</summary><div class="tw"><table class="mt"><thead><tr><th>Rank</th><th>Application no.</th><th>Points</th><th>Status</th></tr></thead><tbody>${L.map(a => `<tr class="${a.me ? "me" : ""}"><td>${a.rank}</td><td>${a.me ? "Your child" : a.no}</td><td>${a.pts}</td><td>${a.st}</td></tr>`).join("")}</tbody></table></div><p class="small mut">Names are withheld to protect privacy. Illustrative data for this demonstration.</p></details></div>`
+                }
+                ).join("");
+                const age = p.dob ? ageOn(p.dob) : null
+                  , need = minAge[p.cls]
+                  , ageMsg = age === null || age >= need ? "" : `<p class="st warn">${esc(p.child || "Your child")} will be ${age} on 31 March 2027. ${p.cls} usually needs ${need}+ years. Check each school’s rule.</p>`;
+                const head = top ? (top.k === "ok" ? ["Provisional allotment: " + esc(top.s.n), `Your child ranks ${top.me.rank} of ${top.N} applicants for ${top.s.seats} seats. This is your highest-preference school with a seat.`] : ["Lottery pending: " + esc(top.s.n), "Your child is tied with other applicants at the cut-off. A public draw will decide the remaining seats."]) : ["Waitlisted at all chosen schools", "Waitlisted children are offered seats as they fall vacant. Your position at each school is shown below."];
+                return `<div class="card"><p class="small st ok">Results published on ${fmt(RES)}</p><h2 style="font-size:22px">${head[0]}</h2><p class="mut small">${head[1]}</p>${ageMsg}
+   <button class="btn ghost noprint" id="printBtn">Print / save as PDF</button></div>` + rows
+            }
+            document.addEventListener("toggle", e => {
+                const d = e.target;
+                if (d.matches && d.matches("details.ml") && d.open) {
+                    const m = d.querySelector("tr.me")
+                      , w = d.querySelector(".tw");
+                    if (m && w)
+                        w.scrollTop = Math.max(0, m.offsetTop - 70)
+                }
+            }
+            , true);
+
+            /* ---------- Applicant lists (demo data) ---------- */
+            function applicants(s) {
+                const N = s.seats * 3
+                  , a = [];
+                for (let r = 1; r <= N; r++)
+                    a.push(r <= s.seats ? s.cut + Math.round((100 - s.cut) * .6 * (s.seats - r) / s.seats) : Math.max(5, s.cut - Math.round((r - s.seats) * (s.cut - 10) / (N - s.seats))));
+                return a
+            }
+            function myRank(L, pts) {
+                return {
+                    rank: 1 + L.filter(v => v > pts).length,
+                    tie: L.filter(v => v === pts).length
+                }
+            }
+            function meritList(s, L, rk, pts) {
+                const all = L.map( (v, j) => ({
+                    v,
+                    id: "DL27-" + String(s.id).padStart(2, "0") + "-" + (4100 + j * 7)
+                }));
+                all.splice(rk.rank - 1, 0, {
+                    v: pts,
+                    me: true
+                });
+                const edge = all[s.seats - 1].v;
+                const rows = all.map(x => {
+                    const rank = 1 + all.findIndex(y => y.v === x.v)
+                      , stt = x.v > edge ? ["ok", "Selected"] : x.v === edge ? ["warn", "Lottery"] : ["mut", "Waitlist"];
+                    return `<tr class="${x.me ? "me" : ""}"><td>${rank}</td><td>${x.me ? "Your child – " + esc(S.profile.child) : x.id}</td><td>${x.v}</td><td class="st ${stt[0]}">${stt[1]}</td></tr>`
+                }
+                ).join("");
+                return `<details class="ml"><summary>📄 Applicant list · ${all.length} applicants</summary><div class="mlh"><b>Provisional Merit List · Session 2027-28</b><div class="small mut">${esc(s.n)}, ${s.a} · ${s.seats} seats. Names are withheld to protect privacy.</div></div><div class="tw"><table><thead><tr><th>Rank</th><th>Application ID</th><th>Points</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div></details>`
+            }
+
+            /* ---------- Views ---------- */
+            function nav() {
+                if (!S.user) {
+                    $("#nav").innerHTML = "";
+                    return
+                }
+                const tabs = [["schools", "🏫", "Schools", "स्कूल"], ["register", "📝", "My child", "मेरा बच्चा"], ["prefs", "⭐", "Preferences", "पसंद सूची"], ["result", "🎯", "Result", "परिणाम"]];
+                $("#nav").innerHTML = tabs.map( ([v,i,l,h]) => `<button data-v="${v}" ${S.view === v ? 'aria-current="page"' : ""}><b>${i}</b>${l}${v === "prefs" && S.prefs.length ? " (" + S.prefs.length + ")" : ""}<small>${h}</small></button>`).join("");
+                $("#nav").onclick = e => {
+                    const b = e.target.closest("button");
+                    if (b) {
+                        S.view = b.dataset.v;
+                        render();
+                        scrollTo(0, 0)
+                    }
+                }
+            }
+
+            function schoolsBody() {
+                const list = SCHOOLS.filter(s => (!S.q || (s.n + s.a).toLowerCase().includes(S.q.toLowerCase())) && (!S.type || s.t === S.type) && (!S.board || s.b.startsWith(S.board)) && (!S.fee || (S.fee === "0" ? s.fee === 0 : S.fee === "5" ? s.fee > 0 && s.fee <= 5000 : s.fee > 5000)));
+                return `<div class="filters">
+   <input id="q" type="search" placeholder="Search school or area" value="${esc(S.q)}" aria-label="Search school or area">
+   <select id="ft" aria-label="School type"><option value="">Govt + Private</option><option ${S.type === "Govt" ? "selected" : ""} value="Govt">Government</option><option ${S.type === "Private" ? "selected" : ""} value="Private">Private</option></select>
+   <select id="fb" aria-label="Curriculum"><option value="">All curricula</option>${["CBSE", "ICSE", "IB", "State"].map(b => `<option ${S.board === b ? "selected" : ""}>${b}</option>`).join("")}</select>
+   <select id="ff" aria-label="Monthly fee"><option value="">Any fee</option><option value="0" ${S.fee === "0" ? "selected" : ""}>Free</option><option value="5" ${S.fee === "5" ? "selected" : ""}>Up to ₹5,000</option><option value="9" ${S.fee === "9" ? "selected" : ""}>Above ₹5,000</option></select></div>
+   <p class="mut small">${list.length} of ${SCHOOLS.length} schools shown</p>
+   <div class="grid">${list.map(s => `<article class="card"><div class="row" style="justify-content:space-between"><span class="tag ${s.t === "Govt" ? "gov" : "pvt"}">${s.t === "Govt" ? "Government" : "Private"}</span><span class="small mut">${s.b}</span></div>
+   <h3 style="margin:10px 0 4px;font-size:18px">${esc(s.n)}</h3><div class="small mut">${s.a} · ${s.d} km from demo home</div>
+   <div style="margin:8px 0"><b>${money(s.fee)}</b> <span class="small mut">· ${s.seats} seats</span></div>
+   <div class="row"><button class="btn ghost" data-info="${s.id}">Details</button><button class="btn ${S.prefs.includes(s.id) ? "ghost" : "acc"}" data-add="${s.id}">${S.prefs.includes(s.id) ? "Remove from choices" : "Add to choices"}</button></div></article>`).join("") || `<p class="mut">No school matches these filters. Clear a filter to see more.</p>`}</div>`
+            }
+
+            function registerOld() {
+                const p = S.profile || {
+                    child: "",
+                    dob: "",
+                    gender: "Girl",
+                    cls: "Nursery",
+                    parent: "",
+                    phone: S.user || "",
+                    addr: "",
+                    flags: {}
+                };
+                const f = p.flags;
+                return `<div class="card"><h2 style="font-size:22px">Register once</h2><p class="mut small">These details are reused for every school you choose. Documents are verified by the school after allotment.</p>
+  <label for="c">Child’s name</label><input id="c" value="${esc(p.child)}">
+  <div class="row"><div style="flex:1;min-width:140px"><label for="dob">Date of birth</label><input id="dob" type="date" value="${p.dob}"></div>
+  <div style="flex:1;min-width:140px"><label for="g">Gender</label><select id="g">${["Girl", "Boy", "Other"].map(x => `<option ${p.gender === x ? "selected" : ""}>${x}</option>`).join("")}</select></div>
+  <div style="flex:1;min-width:140px"><label for="cl">Applying for</label><select id="cl">${["Nursery", "KG", "Class 1"].map(x => `<option ${p.cls === x ? "selected" : ""}>${x}</option>`).join("")}</select></div></div>
+  <label for="pn">Parent / guardian name</label><input id="pn" value="${esc(p.parent)}">
+  <label for="ph">Mobile number (OTP login)</label><input id="ph" inputmode="numeric" maxlength="10" value="${esc(p.phone)}">
+  <label for="ad">Home address</label><input id="ad" placeholder="Pinned on map to measure distance" value="${esc(p.addr)}">
+  <h3 style="font-size:17px;margin-top:20px">Points that apply to you</h3>
+  <label class="chk"><input type="checkbox" id="f-sib" ${f.sib ? "checked" : ""}>Elder sibling studies in the school (20)</label>
+  <label class="chk"><input type="checkbox" id="f-cat" ${f.cat ? "checked" : ""}>EWS, disadvantaged group or child with disability (20)</label>
+  <label class="chk"><input type="checkbox" id="f-sp" ${f.sp ? "checked" : ""}>Single parent or orphan (10)</label>
+  <label class="chk"><input type="checkbox" id="f-alum" ${f.alum ? "checked" : ""}>Parent studied in the school (10)</label>
+  <p class="small mut">Distance (up to 30) and girl child (10) are calculated automatically.</p>
+  <button class="btn acc" id="saveP">Save child profile</button></div>`
+            }
+
+            function prefsBody() {
+                if (!S.prefs.length)
+                    return `<div class="card"><h2 style="font-size:22px">No schools chosen yet</h2><p class="mut">Add schools from the Schools tab, then put them in order of preference.</p><button class="btn acc" data-go="schools">Browse schools</button></div>`;
+                return `<p class="mut small">Your top choice goes first. Allotment tries each school in this order.</p>` + S.prefs.map( (id, i) => {
+                    const s = SCHOOLS.find(x => x.id === id);
+                    return `<div class="card pref"><div class="rank">${i + 1}</div><div style="flex:1"><b>${esc(s.n)}</b><div class="small mut">${s.t === "Govt" ? "Government" : "Private"} · ${s.b} · ${money(s.fee)}</div></div>
+   <div class="row"><button class="btn ghost" aria-label="Move up" data-mv="${i},-1" ${i === 0 ? "disabled" : ""}>↑</button><button class="btn ghost" aria-label="Move down" data-mv="${i},1" ${i === S.prefs.length - 1 ? "disabled" : ""}>↓</button><button class="btn ghost" aria-label="Remove" data-add="${id}">✕</button></div></div>`
+                }
+                ).join("")
+            }
+
+            function resultOld() {
+                if (!(demoDone || new Date() >= RES))
+                    return timeline();
+                if (!S.profile)
+                    return `<div class="card"><h2 style="font-size:22px">Add your child first</h2><p class="mut">Points are worked out from the child profile.</p><button class="btn acc" data-go="register">Register child</button></div>`;
+                if (!S.prefs.length)
+                    return `<div class="card"><h2 style="font-size:22px">Choose schools first</h2><button class="btn acc" data-go="schools">Browse schools</button></div>`;
+                let allotted = null;
+                const rows = S.prefs.map( (id, i) => {
+                    const s = SCHOOLS.find(x => x.id === id)
+                      , b = score(s);
+                    const L = applicants(s)
+                      , rk = myRank(L, b.total)
+                      , st = rk.rank + rk.tie <= s.seats ? ["ok", "Within seats"] : rk.rank <= s.seats ? ["warn", "Tied at cut-off: lottery decides"] : ["bad", "Waitlist"];
+                    if (!allotted && rk.rank <= s.seats)
+                        allotted = s;
+                    return `<div class="card"><div class="row" style="justify-content:space-between"><b>${i + 1}. ${esc(s.n)}</b><span class="big" style="font-size:34px">${b.total}<span class="small mut">/100</span></span></div>
+    <div class="meter" role="img" aria-label="${b.total} points">${CRIT.map(c => `<span style="width:${b[c.k]}%;background:${c.c}"></span>`).join("")}</div>
+    ${CRIT.filter(c => b[c.k] > 0).map(c => `<div class="bk"><i style="background:${c.c}"></i><span>${c.l}</span><b>${b[c.k]} / ${c.max}</b></div>`).join("")}
+    <div class="small" style="margin-top:8px"><span class="st ${st[0]}">${st[1]}</span> · Your rank <b>${rk.rank}</b>${rk.tie ? " (tied with " + rk.tie + " others)" : ""} of ${L.length + 1} applicants · ${s.seats} seats</div>${meritList(s, L, rk, b.total)}</div>`
+                }
+                ).join("");
+                const p = S.profile
+                  , age = p.dob ? ageOn(p.dob) : null
+                  , need = minAge[p.cls];
+                const ageMsg = age === null ? "" : age >= need ? "" : `<p class="st warn">${esc(p.child || "Your child")} will be ${age} on 31 March 2027. ${p.cls} usually needs ${need}+ years. Check each school’s rule.</p>`;
+                return `<div class="card"><p class="small st ok">Results published on ${fmt(RES)}</p><h2 style="font-size:22px">${allotted ? "Provisional allotment: " + esc(allotted.n) : "Not allotted from the current preference list"}</h2>
+   <p class="mut small">${allotted ? "Allotted against preference " + (S.prefs.indexOf(allotted.id) + 1) + ", the highest-ranked school where your child’s rank falls within the available seats. Ties at the cut-off are settled by a public random draw." : "Your child’s rank is outside the available seats in every chosen school, so the child is on the waiting list. Waitlisted children are offered seats in rank order as vacancies arise."}</p>${ageMsg}
+   <p class="small mut">Demo data: the applicant lists are simulated. In the live system they come from verified applications, with names withheld to protect privacy.</p></div>` + rows
+            }
+
+            /* ---------- Dialog & render ---------- */
+            function info(id) {
+                const s = SCHOOLS.find(x => x.id === id);
+                let pts = S.profile ? `<p class="st ok">Your points here: ${score(s).total} / 100</p>` : `<p class="small mut">Register your child to see your points for this school.</p>`;
+                $("#dlgBody").innerHTML = `<span class="tag ${s.t === "Govt" ? "gov" : "pvt"}">${s.t === "Govt" ? "Government" : "Private"}</span><h2 style="margin:10px 0 4px;font-size:24px">${esc(s.n)}</h2><div class="mut small">${s.a}, Delhi</div><p>${esc(s.ab)}</p>
+  <div class="bk" style="grid-template-columns:130px 1fr"><span class="mut">Curriculum</span><b>${s.b}</b></div>
+  <div class="bk" style="grid-template-columns:130px 1fr"><span class="mut">Medium</span><b>${s.m}</b></div>
+  <div class="bk" style="grid-template-columns:130px 1fr"><span class="mut">Classes</span><b>${s.cls}</b></div>
+  <div class="bk" style="grid-template-columns:130px 1fr"><span class="mut">Tuition fee</span><b>${money(s.fee)}</b></div>
+  <div class="bk" style="grid-template-columns:130px 1fr"><span class="mut">Seats</span><b>${s.seats}</b></div>
+  <div class="bk" style="grid-template-columns:130px 1fr"><span class="mut">Facilities</span><b>${s.fac.join(", ")}</b></div>${pts}
+  <div class="row" style="margin-top:12px"><button class="btn acc" data-add="${s.id}">${S.prefs.includes(s.id) ? "Remove from choices" : "Add to choices"}</button><button class="btn ghost" id="cl2">Close</button></div>`;
+                $("#dlg").showModal();
+                $("#cl2").onclick = () => $("#dlg").close()
+            }
+
+            function render() {
+                banner();
+                nav();
+                $("#logout").classList.toggle("hidden", !S.user);
+                $("#logout").onclick = () => {
+                    S.user = null;
+                    S.view = "schools";
+                    save();
+                    render()
+                }
+                ;
+                $("#app").innerHTML = S.user ? {
+                    schools,
+                    register,
+                    prefs,
+                    result
+                }[S.view]() : login();
+                if (!S.user) {
+                    bindLogin();
+                    return
+                }
+                const q = $("#q");
+                if (q) {
+                    q.oninput = e => {
+                        S.q = e.target.value;
+                        const pos = e.target.selectionStart;
+                        render();
+                        const n = $("#q");
+                        n.focus();
+                        n.setSelectionRange(pos, pos)
+                    }
+                    ;
+                    $("#ft").onchange = e => {
+                        S.type = e.target.value;
+                        render()
+                    }
+                    ;
+                    $("#fb").onchange = e => {
+                        S.board = e.target.value;
+                        render()
+                    }
+                    ;
+                    $("#ff").onchange = e => {
+                        S.fee = e.target.value;
+                        render()
+                    }
+                }
+                const sp = $("#saveP_old");
+                if (sp)
+                    sp.onclick = () => {
+                        const v = id => $(id).value.trim()
+                          , ph = v("#ph");
+                        if (!v("#c") || !$("#dob").value || !v("#pn")) {
+                            toast("Add child name, date of birth and parent name");
+                            return
+                        }
+                        if (!/^\d{10}$/.test(ph)) {
+                            toast("Enter a 10-digit mobile number");
+                            return
+                        }
+                        S.profile = {
+                            child: v("#c"),
+                            dob: $("#dob").value,
+                            gender: $("#g").value,
+                            cls: $("#cl").value,
+                            parent: v("#pn"),
+                            phone: ph,
+                            addr: v("#ad"),
+                            flags: {
+                                sib: $("#f-sib").checked,
+                                cat: $("#f-cat").checked,
+                                sp: $("#f-sp").checked,
+                                alum: $("#f-alum").checked
+                            }
+                        };
+                        save();
+                        toast("Profile saved");
+                        S.view = "schools";
+                        render();
+                        scrollTo(0, 0)
+                    }
+            }
+
+            document.addEventListener("click", e => {
+                const a = e.target.closest("[data-add]")
+                  , i = e.target.closest("[data-info]")
+                  , m = e.target.closest("[data-mv]")
+                  , g = e.target.closest("[data-go]");
+                if (a) {
+                    const id = +a.dataset.add;
+                    S.prefs = S.prefs.includes(id) ? S.prefs.filter(x => x !== id) : [...S.prefs, id];
+                    save();
+                    toast(S.prefs.includes(id) ? "Added to your choices" : "Removed from your choices");
+                    $("#dlg").open && $("#dlg").close();
+                    render()
+                } else if (i)
+                    info(+i.dataset.info);
+                else if (m) {
+                    const [x,d] = m.dataset.mv.split(",").map(Number)
+                      , p = S.prefs;
+                    [p[x],p[x + d]] = [p[x + d], p[x]];
+                    save();
+                    render()
+                } else if (g) {
+                    S.view = g.dataset.go;
+                    render();
+                    scrollTo(0, 0)
+                } else if (e.target.id === "demoRes") {
+                    demoDone = true;
+                    render()
+                } else if (e.target.dataset.kid !== undefined) {
+                    useKid(+e.target.dataset.kid);
+                    render();
+                    scrollTo(0, 0)
+                } else if (e.target.id === "addSib")
+                    addSibling();
+                else if (e.target.id === "saveKid")
+                    saveKid();
+                else if (e.target.id === "rmKid")
+                    rmKid();
+                else if (e.target.id === "printBtn") {
+                    document.querySelectorAll("details.ml").forEach(d => d.open = true);
+                    try {
+                        print()
+                    } catch (x) {
+                        toast("Use your browser’s print option")
+                    }
+                }
+            }
+            );
+            document.addEventListener("change", e => {
+                const t = e.target;
+                if (S.view !== "register" || !t.closest("#app"))
+                    return;
+                if (t.dataset.doc) {
+                    const fl = t.files[0];
+                    if (!fl)
+                        return;
+                    if (fl.size > 2 * 1024 * 1024) {
+                        toast("File is larger than 2 MB");
+                        t.value = "";
+                        return
+                    }
+                    S.draft = readForm();
+                    S.draft.docs[t.dataset.doc] = fl.name;
+                    render()
+                } else if (t.dataset.flag) {
+                    S.draft = readForm();
+                    render()
+                } else
+                    S.draft = readForm()
+            }
+            );
+            document.body.insertAdjacentHTML("beforeend", `<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>`);
+            render();
+        </script>
+    </body>
+</html>
